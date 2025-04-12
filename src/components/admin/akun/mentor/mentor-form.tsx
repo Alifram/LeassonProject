@@ -10,8 +10,10 @@ import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, For
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Loader2 } from "lucide-react"
+import { Loader2, User, Mail, Lock, Phone, MapPin, Briefcase, FileText, Upload } from "lucide-react"
 import Swal from "sweetalert2"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
 
 const mentorFormSchema = z.object({
   name: z.string().min(2, {
@@ -205,239 +207,331 @@ export function MentorForm({ mentor, roles }: MentorFormProps) {
   }
 
   return (
-    <div className="p-6 bg-white rounded-lg border">
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nama Lengkap</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan nama lengkap" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+    <Card className="w-full shadow-sm">
+      <CardHeader className="bg-gray-50 border-b">
+        <CardTitle className="text-xl font-semibold text-gray-800">
+          {mentor ? "Edit Mentor" : "Tambah Mentor Baru"}
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="p-6">
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            {/* Personal Information Section */}
+            <div className="space-y-4">
+              <h3 className="text-md font-medium text-gray-700 flex items-center gap-2">
+                <User className="h-4 w-4 text-[#5596DF]" />
+                Informasi Personal
+              </h3>
+              <Separator className="my-2" />
 
-            <FormField
-              control={form.control}
-              name="username"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Username</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan username" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <User className="h-3.5 w-3.5 text-gray-500" />
+                        Nama Lengkap
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan nama lengkap" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Email</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan email" type="email" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                <FormField
+                  control={form.control}
+                  name="username"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <User className="h-3.5 w-3.5 text-gray-500" />
+                        Username
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan username" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
 
-            <FormField
-              control={form.control}
-              name="password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{mentor ? "Password Baru (opsional)" : "Password"}</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={mentor ? "Kosongkan jika tidak ingin mengubah" : "Masukkan password"}
-                      type="password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <FormField
+                  control={form.control}
+                  name="gender"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <User className="h-3.5 w-3.5 text-gray-500" />
+                        Jenis Kelamin
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="h-10">
+                            <SelectValue placeholder="Pilih jenis kelamin" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="male">Laki-laki</SelectItem>
+                          <SelectItem value="female">Perempuan</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-            <FormField
-              control={form.control}
-              name="role_id"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Role</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Pilih role" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {roles.map((role) => (
-                        <SelectItem key={role.id} value={role.id}>
-                          {role.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                <FormField
+                  control={form.control}
+                  name="city"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-gray-500" />
+                        Kota
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan kota" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
 
-            <FormField
-              control={form.control}
-              name="gender"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Jenis Kelamin</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Pilih jenis kelamin" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="male">Laki-laki</SelectItem>
-                      <SelectItem value="female">Perempuan</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {/* Account Information Section */}
+            <div className="space-y-4 pt-2">
+              <h3 className="text-md font-medium text-gray-700 flex items-center gap-2">
+                <Lock className="h-4 w-4 text-[#5596DF]" />
+                Informasi Akun
+              </h3>
+              <Separator className="my-2" />
 
-            <FormField
-              control={form.control}
-              name="phone"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nomor Telepon</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan nomor telepon" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <Mail className="h-3.5 w-3.5 text-gray-500" />
+                        Email
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan email" type="email" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-            <FormField
-              control={form.control}
-              name="city"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Kota</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan kota" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="specialization"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Spesialisasi</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Masukkan spesialisasi" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="profile_picture"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Foto Profil</FormLabel>
-                  <FormControl>
-                    <div className="space-y-4">
-                      {imagePreview && (
-                        <div className="w-32 h-32 rounded-full overflow-hidden border">
-                          <img
-                            src={imagePreview || "/placeholder.svg"}
-                            alt="Preview"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      )}
-                      <div className="relative">
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <Lock className="h-3.5 w-3.5 text-gray-500" />
+                        {mentor ? "Password Baru (opsional)" : "Password"}
+                      </FormLabel>
+                      <FormControl>
                         <Input
-                          type="file"
-                          accept="image/*"
-                          disabled={isUploading}
-                          onChange={async (e) => {
-                            const file = e.target.files?.[0]
-                            if (file) {
-                              const url = await handleFileUpload(file)
-                              if (url) {
-                                field.onChange(url)
-                              }
-                            }
-                          }}
+                          placeholder={mentor ? "Kosongkan jika tidak ingin mengubah" : "Masukkan password"}
+                          type="password"
+                          {...field}
+                          className="h-10"
                         />
-                        {/* Hidden input to store the actual URL value */}
-                        <input type="hidden" {...field} />
-                        {isUploading && (
-                          <div className="absolute inset-0 flex items-center justify-center bg-white/70">
-                            <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                <FormField
+                  control={form.control}
+                  name="role_id"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <Briefcase className="h-3.5 w-3.5 text-gray-500" />
+                        Role
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="h-10">
+                            <SelectValue placeholder="Pilih role" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {roles.map((role) => (
+                            <SelectItem key={role.id} value={role.id}>
+                              {role.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <Phone className="h-3.5 w-3.5 text-gray-500" />
+                        Nomor Telepon
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan nomor telepon" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Professional Information Section */}
+            <div className="space-y-4 pt-2">
+              <h3 className="text-md font-medium text-gray-700 flex items-center gap-2">
+                <Briefcase className="h-4 w-4 text-[#5596DF]" />
+                Informasi Profesional
+              </h3>
+              <Separator className="my-2" />
+
+              <div className="grid grid-cols-1 gap-4">
+                <FormField
+                  control={form.control}
+                  name="specialization"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <Briefcase className="h-3.5 w-3.5 text-gray-500" />
+                        Spesialisasi
+                      </FormLabel>
+                      <FormControl>
+                        <Input placeholder="Masukkan spesialisasi" {...field} className="h-10" />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="bio"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="flex items-center gap-1.5">
+                        <FileText className="h-3.5 w-3.5 text-gray-500" />
+                        Bio
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea
+                          placeholder="Masukkan bio atau deskripsi singkat"
+                          className="min-h-[120px] resize-y"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            </div>
+
+            {/* Profile Picture Section */}
+            <div className="space-y-4 pt-2">
+              <h3 className="text-md font-medium text-gray-700 flex items-center gap-2">
+                <Upload className="h-4 w-4 text-[#5596DF]" />
+                Foto Profil
+              </h3>
+              <Separator className="my-2" />
+
+              <FormField
+                control={form.control}
+                name="profile_picture"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        {imagePreview && (
+                          <div className="w-24 h-24 rounded-full overflow-hidden border flex-shrink-0">
+                            <img
+                              src={imagePreview || "/placeholder.svg"}
+                              alt="Preview"
+                              className="w-full h-full object-cover"
+                            />
                           </div>
                         )}
+                        <div className="relative flex-1 w-full">
+                          <Input
+                            type="file"
+                            accept="image/*"
+                            disabled={isUploading}
+                            className="h-10"
+                            onChange={async (e) => {
+                              const file = e.target.files?.[0]
+                              if (file) {
+                                const url = await handleFileUpload(file)
+                                if (url) {
+                                  field.onChange(url)
+                                }
+                              }
+                            }}
+                          />
+                          {/* Hidden input to store the actual URL value */}
+                          <input type="hidden" {...field} />
+                          {isUploading && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-white/70">
+                              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </FormControl>
-                  <FormDescription>Unggah foto profil (opsional).</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    </FormControl>
+                    <FormDescription>Unggah foto profil (opsional).</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
-            <FormField
-              control={form.control}
-              name="bio"
-              render={({ field }) => (
-                <FormItem className="col-span-2">
-                  <FormLabel>Bio</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Masukkan bio atau deskripsi singkat" className="min-h-[120px]" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
+            <Separator className="my-2" />
 
-          <div className="flex gap-4">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => router.push("/admin/dashboard/akun/mentor")}
-              disabled={isSubmitting || isUploading}
-            >
-              Batal
-            </Button>
-            <Button type="submit" disabled={isSubmitting || isUploading}>
-              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {mentor ? "Update Mentor" : "Tambah Mentor"}
-            </Button>
-          </div>
-        </form>
-      </Form>
-    </div>
+            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => router.push("/admin/dashboard/akun/mentor")}
+                disabled={isSubmitting || isUploading}
+                className="w-full sm:w-auto order-2 sm:order-1"
+              >
+                Batal
+              </Button>
+              <Button
+                type="submit"
+                disabled={isSubmitting || isUploading}
+                className="w-full sm:w-auto order-1 sm:order-2"
+              >
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {mentor ? "Update Mentor" : "Tambah Mentor"}
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </CardContent>
+    </Card>
   )
 }
-

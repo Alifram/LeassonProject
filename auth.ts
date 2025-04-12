@@ -7,6 +7,7 @@ import { compareSync } from "bcrypt-ts"
 import type { User } from "next-auth"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   adapter: PrismaAdapter(prisma),
   session: {
     strategy: "jwt",
