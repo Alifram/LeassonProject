@@ -77,7 +77,7 @@ export default function Home() {
               <div className={`md:mt-20 relative z-10 flex justify-center lg:justify-end transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
                 <div className="relative w-full max-w-xs sm:max-w-md lg:max-w-xl xl:max-w-2xl">
                   <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-3xl opacity-30 -z-10 transform -rotate-6"></div>
-                  <Image src="/images/hero-img.png" width={600} height={600} alt="Student with laptop" className="object-contain drop-shadow-2xl" priority />
+                  <Image src="/images/hero-img.png" width={600} height={600} alt="Student with laptop" className="object-contain drop-shadow-2xl" priority unoptimized={false}  />
                 </div>
               </div>
             </div>

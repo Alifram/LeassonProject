@@ -98,11 +98,10 @@ export default function Navbar() {
 
   const getLinkClass = (path: string) => {
     const isActive = pathname === path
-    return `flex items-center gap-1.5 transition-colors duration-200 ${
-      isActive
+    return `flex items-center gap-1.5 transition-colors duration-200 ${isActive
         ? "text-[#5596DF] font-semibold text-sm md:text-base"
         : "text-gray-600 hover:text-[#5596DF] text-sm md:text-base"
-    }`
+      }`
   }
 
   const handleSignOut = () => {
@@ -132,9 +131,12 @@ export default function Navbar() {
               alt="TeenCode Logo"
               width={70}
               height={70}
+              quality={100}
               priority
-              className={`transition-all duration-300 ${scrolled ? "scale-90" : "scale-100"}`}
+              className={`transition-all duration-300 ${scrolled ? "scale-90" : "scale-100"} drop-shadow-md`}
+              unoptimized={false} 
             />
+
           </Link>
 
           {/* Desktop Navigation */}
@@ -339,11 +341,10 @@ export default function Navbar() {
                 <nav className="flex-1 space-y-1 p-4">
                   <Link
                     href="/"
-                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                      pathname === "/"
+                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/"
                         ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                         : "text-gray-700 hover:text-[#5596DF]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <Home className="h-5 w-5" />
@@ -373,11 +374,10 @@ export default function Navbar() {
                         <Link
                           key={item.href}
                           href={item.href}
-                          className={`flex items-center gap-2 py-2 px-2 text-base rounded-md transition-colors duration-200 ${
-                            pathname === item.href
+                          className={`flex items-center gap-2 py-2 px-2 text-base rounded-md transition-colors duration-200 ${pathname === item.href
                               ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                               : "text-gray-700 hover:text-[#5596DF] hover:bg-[#EBF3FC]/50"
-                          }`}
+                            }`}
                         >
                           {item.icon}
                           <span>{item.title}</span>
@@ -388,11 +388,10 @@ export default function Navbar() {
 
                   <Link
                     href="/kelas"
-                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                      pathname === "/kelas"
+                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/kelas"
                         ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                         : "text-gray-700 hover:text-[#5596DF]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <BookOpen className="h-5 w-5" />
@@ -403,11 +402,10 @@ export default function Navbar() {
 
                   <Link
                     href="/event"
-                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                      pathname === "/event"
+                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/event"
                         ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                         : "text-gray-700 hover:text-[#5596DF]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <Calendar className="h-5 w-5" />
@@ -424,11 +422,10 @@ export default function Navbar() {
 
                   <Link
                     href="/artikel"
-                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                      pathname === "/artikel"
+                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/artikel"
                         ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                         : "text-gray-700 hover:text-[#5596DF]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <FileText className="h-5 w-5" />
@@ -439,11 +436,10 @@ export default function Navbar() {
 
                   <Link
                     href="/mentor"
-                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                      pathname === "/mentor"
+                    className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/mentor"
                         ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                         : "text-gray-700 hover:text-[#5596DF]"
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <Users className="h-5 w-5" />
@@ -459,11 +455,10 @@ export default function Navbar() {
 
                       <Link
                         href="/dashboard"
-                        className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                          pathname === "/dashboard"
+                        className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/dashboard"
                             ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                             : "text-gray-700 hover:text-[#5596DF]"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-3">
                           <User className="h-5 w-5" />
@@ -474,11 +469,10 @@ export default function Navbar() {
 
                       <Link
                         href="/settings"
-                        className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${
-                          pathname === "/settings"
+                        className={`flex items-center justify-between py-3 px-2 text-base hover:bg-[#EBF3FC]/50 rounded-md transition-colors duration-200 ${pathname === "/settings"
                             ? "text-[#5596DF] font-semibold bg-[#EBF3FC]/30"
                             : "text-gray-700 hover:text-[#5596DF]"
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center gap-3">
                           <Settings className="h-5 w-5" />
