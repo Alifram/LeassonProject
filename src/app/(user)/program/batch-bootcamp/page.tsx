@@ -18,7 +18,7 @@ export default function BatchBootcamp() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Link href="#" className="inline-flex items-center px-4 py-2 text-lg font-medium text-white bg-gradient-to-r from-[#5596DF] to-[#41C5E9] rounded-lg hover:from-[#5596DF] hover:to-[#41C5E9] gap-2">
+                <Link href="/kelas" className="inline-flex items-center px-4 py-2 text-lg font-medium text-white bg-gradient-to-r from-[#5596DF] to-[#41C5E9] rounded-lg hover:from-[#5596DF] hover:to-[#41C5E9] gap-2">
                   Lihat Semua Kelas
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
