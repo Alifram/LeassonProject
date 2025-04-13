@@ -9,8 +9,13 @@ import {
 } from "@/components/ui/breadcrumb"
 import { HomeIcon } from "lucide-react"
 
+export const dynamic = "force-dynamic"
+export const revalidate = 0
+
 export default async function CategoryFaqPage() {
   const { faqCategory, error } = await getFaqCategory()
+
+  console.log("Fetched FAQ categories:", faqCategory)
 
   if (error) {
     return (

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { deleteFaqCategory } from "@/lib/faq-category"
 import { Button } from "@/components/ui/button"
@@ -31,10 +31,17 @@ interface CategoryListProps {
 }
 
 export function CategoryList({ categories }: CategoryListProps) {
-  const [categoryList, setCategoryList] = useState(categories)
+  const [categoryList, setCategoryList] = useState(categories || [])
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [categoryToDelete, setCategoryToDelete] = useState<string | null>(null)
   const [isDeleting, setIsDeleting] = useState(false)
+
+  // Update state when props change
+  useEffect(() => {
+    if (categories) {
+      setCategoryList(categories)
+    }
+  }, [categories])
 
   const confirmDelete = (id: string) => {
     // Check if category has FAQs
@@ -60,12 +67,17 @@ export function CategoryList({ categories }: CategoryListProps) {
       const result = await deleteFaqCategory(categoryToDelete)
 
       if (result.success) {
+        // Update local state to remove the deleted category
         setCategoryList(categoryList.filter((category) => category.id !== categoryToDelete))
+
         Swal.fire({
           icon: "success",
           title: "Berhasil",
           text: "Kategori FAQ berhasil dihapus",
         })
+
+        // Force reload the page to ensure we get fresh data
+        window.location.reload()
       } else {
         Swal.fire({
           icon: "error",
@@ -74,6 +86,7 @@ export function CategoryList({ categories }: CategoryListProps) {
         })
       }
     } catch (error) {
+      console.error("Error deleting category:", error)
       Swal.fire({
         icon: "error",
         title: "Error",
@@ -108,7 +121,7 @@ export function CategoryList({ categories }: CategoryListProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {categoryList.length > 0 ? (
+            {categoryList && categoryList.length > 0 ? (
               categoryList.map((category, index) => (
                 <TableRow key={category.id}>
                   <TableCell>{index + 1}</TableCell>
