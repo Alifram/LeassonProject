@@ -127,7 +127,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <NextImage
-              src="/images/logo/logo-teencode.png"
+              src="https://res.cloudinary.com/dtrfxupze/image/upload/v1744510783/logo-teencode_anqkna.png"
               alt="TeenCode Logo"
               width={70}
               height={70}
