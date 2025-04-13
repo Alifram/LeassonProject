@@ -15,7 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Edit, Plus, Trash2 } from "lucide-react"
+import { Edit, Plus, Trash2, RefreshCw } from "lucide-react"
 import Swal from "sweetalert2"
 
 interface FaqListProps {
@@ -24,9 +24,10 @@ interface FaqListProps {
     question: string
     answer: string
     faq_category_id: string
-    faq_categories: {
-      name: string
-    }
+    faq_categories?: {
+      id?: string
+      name?: string
+    } | null
     created_at: Date
     updated_at: Date
     deleted_at: Date | null
@@ -38,10 +39,16 @@ export function ListFaq({ listFaq }: FaqListProps) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false)
   const [faqToDelete, setFaqToDelete] = useState<string | null>(null)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
 
   useEffect(() => {
     console.log("ListFaq received data:", listFaq)
-    setFaqList(listFaq || [])
+    if (Array.isArray(listFaq)) {
+      setFaqList(listFaq)
+    } else {
+      console.error("listFaq is not an array:", listFaq)
+      setFaqList([])
+    }
   }, [listFaq])
 
   const confirmDelete = (id: string) => {
@@ -83,15 +90,33 @@ export function ListFaq({ listFaq }: FaqListProps) {
     }
   }
 
+  const handleRefresh = async () => {
+    setIsLoading(true)
+    try {
+      // Refresh halaman untuk mendapatkan data terbaru
+      window.location.reload()
+    } catch (error) {
+      console.error("Error refreshing data:", error)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex justify-between">
         <h2 className="text-xl font-bold">Daftar FAQ</h2>
-        <Button asChild>
-          <Link href="/admin/dashboard/faq/list/create">
-            <Plus className="mr-2 h-4 w-4" /> Tambah FAQ
-          </Link>
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={handleRefresh} disabled={isLoading}>
+            <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
+            Refresh
+          </Button>
+          <Button asChild>
+            <Link href="/admin/dashboard/faq/list/create">
+              <Plus className="mr-2 h-4 w-4" /> Tambah FAQ
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <div className="rounded-md border">
@@ -100,6 +125,7 @@ export function ListFaq({ listFaq }: FaqListProps) {
             <TableRow>
               <TableHead className="w-[50px]">No</TableHead>
               <TableHead>Pertanyaan</TableHead>
+              <TableHead>Jawaban</TableHead>
               <TableHead>Kategori</TableHead>
               <TableHead className="w-[150px]">Aksi</TableHead>
             </TableRow>
@@ -110,7 +136,11 @@ export function ListFaq({ listFaq }: FaqListProps) {
                 <TableRow key={faq.id}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>{faq.question}</TableCell>
-                  <TableCell>{faq.faq_categories?.name || "-"}</TableCell>
+                  <TableCell>{faq.answer}</TableCell>
+                  <TableCell>
+                    {faq.faq_categories?.name ||
+                      (faq.faq_category_id === "virtual-assistant" ? "Asisten Virtual" : "-")}
+                  </TableCell>
                   <TableCell>
                     <div className="flex space-x-2">
                       <Button variant="outline" size="icon" asChild>

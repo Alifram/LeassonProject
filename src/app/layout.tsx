@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from "next/font/google"
 import NextAuthSessionProvider from "@/providers/session-provider"
 import { Toaster } from "@/components/ui/toaster"
 import "./globals.css"
+import ChatBotWrapper from "@/components/user/virtual-assistant/chat-bot-wrapper"
 
 import { Poppins } from "next/font/google"
 
@@ -57,9 +58,9 @@ export default function RootLayout({
         <NextAuthSessionProvider>
           {children}
           <Toaster />
+          <ChatBotWrapper />
         </NextAuthSessionProvider>
       </body>
     </html>
   )
 }
-

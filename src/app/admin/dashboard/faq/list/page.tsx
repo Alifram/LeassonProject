@@ -8,11 +8,15 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { HomeIcon } from "lucide-react"
+import { unstable_noStore } from "next/cache"
 
 export default async function FaqListPage() {
+  // Mencegah caching untuk memastikan data selalu fresh
+  unstable_noStore()
+
   const { Listfaq, error } = await getListFaq()
 
-  console.log("FAQ Data:", Listfaq) // Debugging log
+  console.log("FAQ Data in page:", Listfaq ? Listfaq.length : 0, "items") // Log jumlah data
 
   return (
     <div className="space-y-6">
@@ -41,7 +45,9 @@ export default async function FaqListPage() {
       </div>
 
       {error ? (
-        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-md">{error}</div>
+        <div className="bg-red-50 border border-red-200 text-red-700 p-4 rounded-md">
+          {error}
+        </div>
       ) : (
         <ListFaq listFaq={Listfaq || []} />
       )}

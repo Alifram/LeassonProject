@@ -4,6 +4,34 @@ import { prisma } from "@/lib/prisma"
 import { revalidatePath } from "next/cache"
 import { v4 as uuidv4 } from "uuid"
 
+
+export async function ensureVirtualAssistantCategory() {
+  try {
+    // Cek apakah kategori sudah ada
+    const existingCategory = await prisma.faq_categories.findFirst({
+      where: {
+        id: "virtual-assistant",
+      },
+    })
+
+    if (!existingCategory) {
+      // Buat kategori baru jika belum ada
+      await prisma.faq_categories.create({
+        data: {
+          id: "virtual-assistant",
+          name: "Asisten Virtual",
+          created_at: new Date(),
+          updated_at: new Date(),
+        },
+      })
+    }
+
+    return { success: true }
+  } catch (error) {
+    console.error("Error memastikan kategori asisten virtual:", error)
+    return { error: "Gagal membuat kategori asisten virtual" }
+  }
+}
 export async function getFaqCategory() {
   try {
     const faqCategory = await prisma.faq_categories.findMany({

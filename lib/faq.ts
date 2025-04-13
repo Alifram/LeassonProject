@@ -25,6 +25,8 @@ export async function getListFaq() {
     // Convert Decimal to plain objects using JSON serialization
     const Listfaq = JSON.parse(JSON.stringify(FaqRaw))
 
+    console.log("Data FAQ yang diambil:", Listfaq) // Tambahkan log untuk debugging
+
     return { Listfaq }
   } catch (error) {
     console.error("Error fetching faq:", error)
