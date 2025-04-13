@@ -382,3 +382,19 @@ export interface ListArticleFormData {
   tag: string[]
   categories: string[]
 }
+
+export interface FaqList{
+  id: string
+  question: string
+  answer: string
+  faq_category_id: string
+  created_at: Date | null
+  updated_at: Date | null
+}
+export interface FaqCategory{
+  id: string
+  name: string
+  slug: string
+  created_at: Date | null
+  updated_at: Date | null
+}

@@ -9,10 +9,10 @@ import {
   BookOpen,
   Calendar,
   ChevronDown,
-  CircleHelp,
   CuboidIcon as Cube,
   DollarSign,
   FileText,
+  HelpCircle,
   Home,
   Users,
 } from "lucide-react"
@@ -92,6 +92,16 @@ const navItems: NavItem[] = [
       { title: "Kategori", href: "/admin/dashboard/artikel/kategori" },
       { title: "Artikel", href: "/admin/dashboard/artikel/list" },
       { title: "Komentar", href: "/admin/dashboard/artikel/komentar" },
+    ],
+  },
+  {
+    title: "Manajemen FAQ",
+    href: "/admin/dashboard/faq",
+    icon: HelpCircle,
+    roles: ["Admin"], // Only Admin can see this
+    submenu: [
+      { title: "List FAQ", href: "/admin/dashboard/faq/list" },
+      { title: "Kategori FAQ", href: "/admin/dashboard/faq/category" },
     ],
   },
   {
@@ -282,4 +292,3 @@ export function AdminSidebar() {
     </Sidebar>
   )
 }
-

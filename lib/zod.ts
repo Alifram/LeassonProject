@@ -256,3 +256,11 @@ export const articleTagSchema = z.object({
 })
 
 export type ArticleTagFormData = z.infer<typeof articleTagSchema>
+
+export const listFaqSchema = z.object({
+  question: z.string().min(1, { message: "Question is required" }),
+  answer: z.string().min(1, { message: "Answer is required" }),
+  faq_category: z.array(z.string()).min(1, { message: "At least one category is required" }),
+})
+
+export type ListFaqFormData = z.infer<typeof listFaqSchema>
