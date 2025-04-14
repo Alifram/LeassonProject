@@ -214,14 +214,14 @@ async function getDatabaseContext(query: string): Promise<string> {
         if (courses.length > 0) {
           hasCourse = true
           context += "**Kelas:** "
-          courses.forEach((course, index) => {
+          courses.forEach((course : any, index : any) => {
             if (index > 0) context += " "
 
-            const categories = course.course_category_pivot.map((pivot) => pivot.course_categories.name).join(", ")
+            const categories = course.course_category_pivot.map((pivot: any) => pivot.course_categories.name).join(", ")
 
-            const tools = course.course_tool_pivot.map((pivot) => pivot.tools.name).join(", ")
+            const tools = course.course_tool_pivot.map((pivot:any) => pivot.tools.name).join(", ")
 
-            const syllabus = course.course_syllabus.map((item) => item.title).join(", ")
+            const syllabus = course.course_syllabus.map((item: any) => item.title).join(", ")
 
             // Ambil tipe kelas pertama saja untuk simplifikasi
             const courseType = course.course_types.length > 0 ? course.course_types[0] : null
@@ -281,7 +281,7 @@ async function getDatabaseContext(query: string): Promise<string> {
         if (events.length > 0) {
           hasEvent = true
           context += "**Event:** "
-          events.forEach((event, index) => {
+          events.forEach((event : any, index : any) => {
             if (index > 0) context += " "
 
             const startDate = event.start_date.toLocaleDateString("id-ID", {
@@ -321,7 +321,7 @@ async function getDatabaseContext(query: string): Promise<string> {
         if (mentors.length > 0) {
           hasMentor = true
           context += "**Mentor:** "
-          mentors.forEach((mentor, index) => {
+          mentors.forEach((mentor : any, index: any) => {
             if (index > 0) context += " "
             context += `* ${mentor.name} (${mentor.specialization}, ${mentor.city}) `
           })
@@ -356,10 +356,10 @@ async function getDatabaseContext(query: string): Promise<string> {
         if (articles.length > 0) {
           hasArticle = true
           context += "**Artikel:** "
-          articles.forEach((article, index) => {
+          articles.forEach((article: any, index :any) => {
             if (index > 0) context += " "
 
-            const categories = article.article_category_pivot.map((pivot) => pivot.article_categories.name).join(", ")
+            const categories = article.article_category_pivot.map((pivot: any) => pivot.article_categories.name).join(", ")
 
             context += `* ${article.title} (Penulis: ${article.writers.name}`
             if (categories) context += `, Kategori: ${categories}`
@@ -397,10 +397,10 @@ async function getDatabaseContext(query: string): Promise<string> {
 
         console.log(`✅ Ditemukan ${faqs.length} FAQ`)
 
-        if (faqs.length > 0) {
+        if (faqs.length > 0) {  
           hasFaq = true
           context += "**FAQ:** "
-          faqs.forEach((faq, index) => {
+          faqs.forEach((faq: any, index: any) => {
             if (index > 0) context += " "
             context += `* ${faq.question} (${faq.faq_categories.name}) `
           })
