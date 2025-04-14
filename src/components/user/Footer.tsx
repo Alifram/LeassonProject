@@ -34,9 +34,9 @@ export default function Footer() {
             <div className="flex items-start space-x-2 text-sm text-gray-600">
               <MapPin className="h-5 w-5 text-[#5596DF] flex-shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                JL. KALIBENER, PURWANEGARA,
+                JL. DI PANJAITAN,
                 <br />
-                PURWOKERTO TIMUR KAB.
+                PURWOKERTO SELATAN KAB.
                 <br />
                 BANYUMAS JAWA TENGAH.
               </p>
@@ -44,12 +44,12 @@ export default function Footer() {
 
             <div className="flex items-center space-x-2 text-sm text-gray-600">
               <Phone className="h-4 w-4 text-[#5596DF]" />
-              <span>+6285799765680</span>
+              <span>+62 857-9976-5680</span>
             </div>
 
             <div className="flex items-center space-x-2 text-sm text-gray-600">
               <Mail className="h-4 w-4 text-[#5596DF]" />
-              <span>info@teencode.id</span>
+              <span>teencode2025@gmail.com</span>
             </div>
 
             <div className="mt-2">
