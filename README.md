@@ -1,3 +1,19 @@
+Team Members
+Leader:
+
+Alamsyah Adhim Nugraha (14) – 0857-9976-5680
+
+Members:
+
+1.Alifah Zahra Agustina Putri (20) – 0856-4363-9266
+
+2.Alma Bonita Mia Wardhana (23) – 0877-4547-2569
+
+3.Alif Kholilulloh Ramadhan (19) – 0812-1531-6353
+
+4.Angga Abimanyu Fidi Pratama (31) – 0857-4831-9388
+
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,3 +50,6 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
