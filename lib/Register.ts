@@ -53,22 +53,27 @@ export const signUpCredentials = async (prevState: unknown, formData: FormData) 
       },
     });
   } catch (error) {
-    // Cek apakah error adalah unique constraint pada email
     if (error instanceof PrismaClientKnownRequestError && error.code === 'P2002') {
       const target = (error.meta?.target as string[]) || [];
+
       if (target.includes('email')) {
-        return {
-          status: 'error',
-          message: 'Email sudah terdaftar. Silakan gunakan email lain.',
-        };
+        return { status: 'error', message: 'Email sudah terdaftar' };
+      }
+
+      if (target.includes('username')) {
+        return { status: 'error', message: 'Username sudah digunakan' };
+      }
+
+      if (target.includes('user_id')) {
+        return { status: 'error', message: 'User sudah terdaftar sebagai student' };
       }
     }
 
-    return {
-      status: 'error',
-      message: 'Terjadi kesalahan saat registrasi',
-    };
+    console.error(error);
+    return { status: 'error', message: 'Terjadi kesalahan saat registrasi' };
   }
+
+
 
   return {
     status: 'success',

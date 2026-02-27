@@ -9,6 +9,7 @@ import { AdminSidebar } from "@/components/admin/sidebar"
 import { DashboardHeader } from "@/components/admin/header"
 import LoadingScreen from "@/components/admin/loading-screen"
 
+
 export default function DashboardLayout({
   children,
 }: {

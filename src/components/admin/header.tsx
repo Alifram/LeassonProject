@@ -15,6 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { useSession, signOut } from "next-auth/react"
+import { LoginButton } from "../auth/button"
 
 export function DashboardHeader() {
   const { data: session, status } = useSession()
