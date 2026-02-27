@@ -1,18 +1,6 @@
-Team Members
-Leader:
+Project Teencode Ujian Akhir 
 
-Alamsyah Adhim Nugraha (14) – 0857-9976-5680
-
-Members:
-
-1.Alifah Zahra Agustina Putri (20) – 0856-4363-9266
-
-2.Alma Bonita Mia Wardhana (23) – 0877-4547-2569
-
-3.Alif Kholilulloh Ramadhan (19) – 0812-1531-6353
-
-4.Angga Abimanyu Fidi Pratama (31) – 0857-4831-9388
-
+Alif Kholilulloh Ramadhan
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
